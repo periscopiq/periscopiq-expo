@@ -32,7 +32,6 @@ const native = configure({
   platform: Platform.OS === "ios" ? "ios" : "android",
   osMajor: 0,
   deviceClass: "phone",
-  locale: "en-US",
 });
 const analytics = createExpoAnalytics(native);
 native.observeAppState(AppState);
@@ -40,9 +39,23 @@ native.observeAppState(AppState);
 analytics.view("home");
 ```
 
+When the host app builds the React Native client without an explicit `locale`, the RN SDK
+defaults to the device locale: language plus region when the OS provides an alpha-2 region.
+
 The adapter has no native module, and the optional `@periscopiq/expo/app.plugin` config plugin
-is a no-op. Events are kept in memory only; the app persists any opt-out preference.
-Never send personal data or identifiers in event names or params.
+is a no-op. The SDK uses no durable storage; events are kept in memory only, and the app persists
+any opt-out preference. Never send personal data or identifiers in event names or params.
+
+## Store-label contribution (draft; pending legal review)
+
+This describes **this SDK's contribution only**; the host app must assess its complete data
+practices. Apple: **Product Interaction** (and **Diagnostics** only when enabled), **Not Linked**,
+not used for tracking, and no App Tracking Transparency (ATT) prompt. Google Play: **App activity
+→ App interactions** (and **Diagnostics** only when enabled), collected and not shared. Do not
+interpret this as “Data Not Collected.”
+
+- [Apple privacy labels](https://docs.periscopiq.com/privacy/privacy-labels/)
+- [Google Play data safety](https://docs.periscopiq.com/privacy/google-play-data-safety/)
 
 ## Development
 
