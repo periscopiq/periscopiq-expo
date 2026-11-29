@@ -1,0 +1,12 @@
+# PeriscopIQ Expo SDK (@periscopiq/expo)
+
+> Zero-ID Expo adapter for the PeriscopIQ React Native SDK. It requires no native module, permissions or durable SDK storage. Coding agents: read AGENTS.md before instrumenting an app.
+
+## Agent guide
+
+- [AGENTS.md](AGENTS.md): install, configure, naming rules, forbidden data, Zero-ID versus Cohort, and Live Tail verification
+
+## Specification
+
+- [SDK spec](https://docs.periscopiq.com): binding cross-SDK behavior
+- [Privacy spec](https://docs.periscopiq.com): binding privacy guarantees

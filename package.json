@@ -1,0 +1,46 @@
+{
+  "name": "@periscopiq/expo",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "description": "Expo config plugin and adapter for the PeriscopIQ React Native SDK.",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "AGENTS.md",
+    "llms.txt"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./app.plugin": "./dist/app.plugin.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/periscopiq/periscopiq-expo.git"
+  },
+  "homepage": "https://github.com/periscopiq/periscopiq-expo#readme",
+  "bugs": {
+    "url": "https://github.com/periscopiq/periscopiq-expo/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "peerDependencies": {
+    "@periscopiq/react-native": ">=0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

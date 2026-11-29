@@ -1,0 +1,48 @@
+{
+  "$comment": "Input for scripts/generate-sdk-agent-guide.mjs. Do not edit generated AGENTS.md or llms.txt.",
+  "sdk": "expo",
+  "title": "PeriscopIQ Expo SDK (@periscopiq/expo)",
+  "platform": "Expo / React Native / TypeScript",
+  "package": "@periscopiq/expo",
+  "summary": "Zero-ID Expo adapter for the PeriscopIQ React Native SDK. It requires no native module, permissions or durable SDK storage.",
+  "language": "ts",
+  "skipSnippetChecks": true,
+  "privacyModes": ["zero_id"],
+  "install": {
+    "commands": ["npm install @periscopiq/react-native @periscopiq/expo"],
+    "notes": [
+      "The npm package is not released yet; publishing requires the owner-enabled manual workflow.",
+      "The Expo config plugin performs no native project mutations because the adapter has no native module.",
+      "The application persists any opt-out preference. The SDK keeps events and sessions only in volatile memory."
+    ]
+  },
+  "configure": {
+    "function": "createExpoAnalytics",
+    "snippet": "import { AppState, Platform } from \"react-native\";\nimport { configure } from \"@periscopiq/react-native\";\nimport { createExpoAnalytics } from \"@periscopiq/expo\";\n\nconst native = configure({ appId: \"app_YOUR_APP_ID\", ingestKey: \"YOUR_PUBLIC_INGEST_KEY\", appVersion: \"1.0.0\", platform: Platform.OS === \"ios\" ? \"ios\" : \"android\", osMajor: 0, deviceClass: \"phone\" });\nconst analytics = createExpoAnalytics(native);\nconst stopObserving = native.observeAppState(AppState);",
+    "options": [
+      ["appId", "Required. App ID supplied by the app owner; never invent one."],
+      ["ingestKey", "Required. Write-only key supplied by the app owner; never commit it."],
+      ["platform", "Required. Use the actual `ios` or `android` target platform."],
+      ["osMajor", "Coarse OS major version; do not read identifiers or raw OS details."],
+      ["locale", "Optional app-provided BCP 47 locale; omit it to use the React Native SDK's device-locale default."]
+    ],
+    "notes": [
+      "Configure the React Native client once and use observeAppState for lifecycle flushes.",
+      "The app, not the SDK, persists its opt-out preference."
+    ]
+  },
+  "methods": ["view", "feature", "event", "value", "info", "flush", "optOut", "optIn", "variant"],
+  "extras": [
+    "The wrapper forwards the React Native client API without introducing native code.",
+    "Use a static event plan and never pass device, route, account or user identifiers."
+  ],
+  "examplePlan": {
+    "description": "A mobile game with a static level view and progression feature.",
+    "setup": "const analytics = createExpoAnalytics(native);",
+    "receiver": "analytics.",
+    "events": [
+      { "method": "view", "name": "game.level.one" },
+      { "method": "feature", "name": "tutorial.completed" }
+    ]
+  }
+}
