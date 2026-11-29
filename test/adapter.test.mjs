@@ -48,24 +48,50 @@ test("persistence guard detects planted storage API references", () => {
     SharedPreferences.getString("key");
     UserDefaults.standard;
     SecureStore.setItemAsync("key", "value");
+    "@react-native-async-storage/async-storage";
   `;
-  assert.equal(findForbiddenPersistenceApis(plantedSnippet).length, 7);
+  assert.equal(findForbiddenPersistenceApis(plantedSnippet).length, 8);
 });
 
-test("production source contains no persistence APIs", () => {
+test("G6 storage-free guard rejects persistence APIs in production files and manifest", () => {
   const srcDirectory = fileURLToPath(new URL("../src/", import.meta.url));
-  const findings = sourceFiles(srcDirectory).flatMap((path) =>
+  const packagePath = fileURLToPath(new URL("../package.json", import.meta.url));
+  const productionFiles = [...sourceFiles(srcDirectory), packagePath];
+  const findings = productionFiles.flatMap((path) =>
     findForbiddenPersistenceApis(readFileSync(path, "utf8")).map((api) => `${path}: ${api}`),
   );
   assert.deepEqual(findings, []);
 });
 
-test("adapter forwards calls to the client", () => {
+test("adapter forwards the public API without changing arguments or return values", async () => {
   const calls = [];
-  const client = new Proxy({}, { get: (_, k) => (...a) => calls.push([k, ...a]) });
+  const client = new Proxy({}, {
+    get: (_, k) => (...a) => {
+      calls.push([k, ...a]);
+      return k === "variant" ? "control" : k === "flush" ? Promise.resolve() : undefined;
+    },
+  });
   const a = createExpoAnalytics(client);
   a.view("home");
+  a.feature("tutorial.completed", { params: { step: 2 } });
+  a.event("purchase.completed", { ts: 1, params: { currency: "usd" } });
   a.value("size", 2, { unit: "kb" });
+  a.info("setup.complete", true);
+  assert.equal(await a.flush(), undefined);
   a.optOut();
-  assert.deepEqual(calls, [["view", "home"], ["value", "size", 2, { unit: "kb" }], ["optOut"]]);
+  a.optIn();
+  assert.equal(a.variant("checkout", [{ name: "control", weight: 1 }]), "control");
+  a.close();
+  assert.deepEqual(calls, [
+    ["view", "home"],
+    ["feature", "tutorial.completed", { params: { step: 2 } }],
+    ["event", "purchase.completed", { ts: 1, params: { currency: "usd" } }],
+    ["value", "size", 2, { unit: "kb" }],
+    ["info", "setup.complete", true],
+    ["flush"],
+    ["optOut"],
+    ["optIn"],
+    ["variant", "checkout", [{ name: "control", weight: 1 }]],
+    ["close"],
+  ]);
 });

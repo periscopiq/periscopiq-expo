@@ -35,7 +35,6 @@ const native = configure({
   platform: Platform.OS === "ios" ? "ios" : "android",
   osMajor: 0,
   deviceClass: "phone",
-  locale: "en-US",
 });
 const analytics = createExpoAnalytics(native);
 const stopObserving = native.observeAppState(AppState);
@@ -49,7 +48,7 @@ Options:
 | `ingestKey` | Required. Write-only key supplied by the app owner; never commit it. |
 | `platform`  | Required. Use the actual `ios` or `android` target platform.         |
 | `osMajor`   | Coarse OS major version; do not read identifiers or raw OS details.  |
-| `locale`    | App-provided BCP 47 locale.                                          |
+| `locale`    | Optional app-provided BCP 47 locale; omit it to use the React Native SDK's device-locale default. |
 
 - Configure the React Native client once and use observeAppState for lifecycle flushes.
 - The app, not the SDK, persists its opt-out preference.

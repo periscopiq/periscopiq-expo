@@ -48,11 +48,12 @@ any opt-out preference. Never send personal data or identifiers in event names o
 
 ## Store-label contribution (draft; pending legal review)
 
-This describes **this SDK's contribution only**; the host app must assess its complete data
-practices. Apple: **Product Interaction** (and **Diagnostics** only when enabled), **Not Linked**,
-not used for tracking, and no App Tracking Transparency (ATT) prompt. Google Play: **App activity
-→ App interactions** (and **Diagnostics** only when enabled), collected and not shared. Do not
-interpret this as “Data Not Collected.”
+This describes **this SDK's contribution only** and is a **draft pending legal review**; the host
+app must assess its complete data practices. Apple: **Product Interaction** (and **Diagnostics**
+only when enabled), **Not Linked to You**, and **Not used for tracking**; no device, advertising, or
+vendor identifiers are read or sent. Google Play: **App activity → App interactions** (and
+**Diagnostics** only when enabled), collected and not shared, with no identifiers. Do not interpret
+this as “Data Not Collected.”
 
 - [Apple privacy labels](https://docs.periscopiq.com/privacy/privacy-labels/)
 - [Google Play data safety](https://docs.periscopiq.com/privacy/google-play-data-safety/)
